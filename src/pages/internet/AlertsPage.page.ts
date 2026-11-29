@@ -1,6 +1,4 @@
 import { Locator, Page } from "@playwright/test";
-import { resolve } from "node:dns";
-import { message } from "../../data/message";
 
 type DialogInfo = {
     type: string,

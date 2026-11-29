@@ -34,7 +34,7 @@ test.describe("Verify upload file", () => {
             const dialog = await alertsPage.clickAndHandleDialog(c.button, c.action, c.promptText);
             expect(dialog.type).toEqual(c.type);
             expect(dialog.message).toEqual(c.message);
-            expect(alertsPage.resultText).toHaveText(c.result);
+            await expect(alertsPage.resultText).toHaveText(c.result);
         })
     }
 
@@ -46,7 +46,7 @@ test.describe("Verify upload file", () => {
         }
         await alertsPage.goto();
         await alertsPage.clickButton(buttonName);
-        expect(alertsPage.resultText).toHaveText(result);
+        await expect(alertsPage.resultText).toHaveText(result);
     })
 
 
@@ -60,7 +60,7 @@ test.describe("Verify upload file", () => {
             }else{
                 iframe=iframePage.getiFramebyText(i.iframeName);
             }
-            if(i.iframeText!==undefined) expect(iframePage.getiFrameText(iframe)).toHaveText(i.iframeText);
+            if(i.iframeText!==undefined) await expect(iframePage.getiFrameText(iframe)).toHaveText(i.iframeText);
         })
     }
 })
