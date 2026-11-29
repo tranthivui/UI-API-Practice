@@ -26,6 +26,7 @@ env:
   CONDUIT_API_URL: ${{ vars.CONDUIT_API_URL }}
   CONDUIT_EMAIL_PREFIX: ${{ vars.CONDUIT_EMAIL_PREFIX }}
   CONDUIT_PASSWORD: ${{ secrets.CONDUIT_PASSWORD }}
+  INTERNET_URL: ${{vars.INTERNET_URL}}
 
 jobs:
   smoke:
