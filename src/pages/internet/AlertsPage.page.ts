@@ -35,10 +35,10 @@ export class AlertsPage {
     }
 
     async clickButton(buttonName:string){
-        (await this.getButton(buttonName)).click();
+       await this.getButton(buttonName).click();
     }
 
-    async getButton(buttonName:string){
+    getButton(buttonName:string){
         return this.page.getByRole("button",{name:buttonName});
     }
 }
