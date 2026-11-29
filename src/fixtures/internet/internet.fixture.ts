@@ -3,6 +3,8 @@ import { randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import { UploadFilePage } from "../../pages/internet/UploadFilePage.page";
 import { DownloadPage } from "../../pages/internet/DownloadPage.page";
+import { AlertsPage } from "../../pages/internet/AlertsPage.page";
+import { iFramePage } from "../../pages/internet/iFramePage.page";
 
 export type TempFile={
     path: string,
@@ -13,7 +15,9 @@ export type TempFile={
 type InternetFixture={
     tempFile: TempFile;
     uploadFilePage: UploadFilePage;
-    downloadPage: DownloadPage
+    downloadPage: DownloadPage;
+    alertsPage: AlertsPage;
+    iframePage: iFramePage;
 }
 
  export const test=base.extend<InternetFixture>({
@@ -34,6 +38,16 @@ type InternetFixture={
     downloadPage: async({page},use)=>{
         const downloadPage=new DownloadPage(page);
         await use(downloadPage);
+    },
+
+    alertsPage: async({page},use)=>{
+        const alertsPage=new AlertsPage(page);
+        await use(alertsPage);
+    },
+
+    iframePage: async({page},use)=>{
+        const iframePage=new iFramePage(page);
+        await use(iframePage);
     }
 });
 
