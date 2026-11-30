@@ -1,5 +1,4 @@
 import { Locator, Page } from "@playwright/test";
-import { UserInfo } from "../../data/internetData/hoverCases";
 
 export class HoverPage {
     private readonly url = "hovers";
