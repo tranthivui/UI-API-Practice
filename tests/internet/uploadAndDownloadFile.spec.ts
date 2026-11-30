@@ -120,7 +120,7 @@ test.describe("Verify upload file", () => {
                 httpCredentials: c.credentials
             });
             const res=await api.get(dataTest.basicAuthUrl);
-            await expect(res.status()).toBe(c.status);
+            expect(res.status()).toBe(c.status);
         })
     }
 })
