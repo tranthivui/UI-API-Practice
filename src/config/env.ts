@@ -25,6 +25,8 @@ export const CONDUIT_ENV = {
     password: requireEnv("CONDUIT_PASSWORD"),
 }
 
-export const INTERNET_URL={
-    url: requireEnv("INTERNET_URL")
+export const INTERNET_ENV={
+    url: requireEnv("INTERNET_URL"),
+    username: requireEnv("INTERNET_USERRNAME"),
+    password: requireEnv("INTERNET_PASSWORD")
 }

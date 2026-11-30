@@ -27,7 +27,9 @@ env:
   CONDUIT_EMAIL_PREFIX: ${{ vars.CONDUIT_EMAIL_PREFIX }}
   CONDUIT_PASSWORD: ${{ secrets.CONDUIT_PASSWORD }}
   INTERNET_URL: ${{vars.INTERNET_URL}}
-
+  INTERNET_USERNAME: ${{ secrets.INTERNET_USERRNAME }}
+  INTERNET_PASSWORD: ${{ secrets.INTERNET_PASSWORD }}
+ 
 jobs:
   smoke:
     name: Smoke tests

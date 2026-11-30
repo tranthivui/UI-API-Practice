@@ -7,6 +7,9 @@ import { AlertsPage } from "../../pages/internet/AlertsPage.page";
 import { iFramePage } from "../../pages/internet/iFramePage.page";
 import { MultiWindownPage } from "../../pages/internet/MultiWindownPage.page";
 import { DynamicLoadingPage } from "../../pages/internet/DynamicLoadingPage.page";
+import { HoverPage } from "../../pages/internet/HoverPage.page";
+import { AuthPage } from "../../pages/internet/AuthPage.page";
+import { INTERNET_ENV } from "../../config/env";
 
 export type TempFile={
     path: string,
@@ -21,7 +24,9 @@ type InternetFixture={
     alertsPage: AlertsPage;
     iframePage: iFramePage;
     multiWindownPage: MultiWindownPage;
-    dynamicLoadingPage: DynamicLoadingPage
+    dynamicLoadingPage: DynamicLoadingPage;
+    hoverPage: HoverPage;
+    authPage: AuthPage
 }
 
  export const test=base.extend<InternetFixture>({
@@ -62,6 +67,25 @@ type InternetFixture={
     dynamicLoadingPage: async({page},use)=>{
         const dynamicLoadingPage=new DynamicLoadingPage(page);
         await use(dynamicLoadingPage);
+    },
+
+    hoverPage: async({page},use)=>{
+        const hoverPage=new HoverPage(page);
+        await use(hoverPage);
+    },
+
+    authPage: async({browser},user)=>{
+        const context=await browser.newContext({
+            baseURL: INTERNET_ENV.url,
+            httpCredentials:{
+                username: INTERNET_ENV.username,
+                password: INTERNET_ENV.password
+            },
+        });
+        const page=await context.newPage();
+        const authPage=new AuthPage(page);
+        await user(authPage);
+        await context.close();
     }
 });
 

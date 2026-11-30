@@ -1,10 +1,10 @@
 export type UserInfo={
     name: string,
-    profileLink: string
+    profilePath: string
 };
 
-export const UserInfoList=[
-    {name: "name: user1", profileLink: "View profile"},
-    {name: "name: user2", profileLink: "View profile"},
-    {name: "name: user3", profileLink: "View profile"}
+export const hoverCases=[
+    {name: "name: user1", profilePath: "/users/1"},
+    {name: "name: user2", profilePath: "/users/2"},
+    {name: "name: user3", profilePath: "/users/3"}
 ] satisfies UserInfo[];

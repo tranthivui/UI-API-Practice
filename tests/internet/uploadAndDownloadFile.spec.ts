@@ -3,10 +3,14 @@ import { listIframeInfo } from "../../src/data/internetData/iframeCase";
 import { expect, test } from "../../src/fixtures/internet/internet.fixture";
 import fs from "fs";
 import { NewWindownPage } from "../../src/pages/internet/NewWindownPage.page";
+import { hoverCases } from "../../src/data/internetData/hoverCases";
+import { BasicCases } from "../../src/data/internetData/basicCases";
+import { INTERNET_ENV } from "../../src/config/env";
 
 test.describe("Verify upload file", () => {
-    const dataTest={
-        newWindownHeading: "New Window"
+    const dataTest = {
+        newWindownHeading: "New Window",
+        basicAuthUrl: "/basic_auth"
     }
     test("AE08-01: Verify upload file", { tag: ["@ui", "@smoke"] }, async ({ tempFile, uploadFilePage }) => {
         await uploadFilePage.goto();
@@ -53,10 +57,10 @@ test.describe("Verify upload file", () => {
         await expect(alertsPage.resultText).toHaveText(result);
     })
 
-    test("AE08-05: Multi windown", async({multiWindownPage})=>{
+    test("AE08-05: Multi windown", async ({ multiWindownPage }) => {
         await multiWindownPage.goto();
-        const popup=await multiWindownPage.openNewWindown();
-        const newWindow= new NewWindownPage(popup);
+        const popup = await multiWindownPage.openNewWindown();
+        const newWindow = new NewWindownPage(popup);
         await expect(newWindow.page).toHaveURL(/\/windows\/new$/);
         await expect(newWindow.heading).toBeVisible();
         await expect(newWindow.heading).toHaveText(dataTest.newWindownHeading);
@@ -66,30 +70,57 @@ test.describe("Verify upload file", () => {
         test(`AE08-06: iframe ${i.iframeName}`, { tag: "@ui" }, async ({ iframePage }) => {
             await iframePage.goto();
             let iframe;
-            if(i.iframeName!=='frame-top' && i.iframeName!=='frame-bottom'){
-                const iframeTop=iframePage.getiFramebyText("frame-top");
-                iframe=iframePage.getiFrameByIframe(iframeTop,i.iframeName);
-            }else{
-                iframe=iframePage.getiFramebyText(i.iframeName);
+            if (i.iframeName !== 'frame-top' && i.iframeName !== 'frame-bottom') {
+                const iframeTop = iframePage.getiFramebyText("frame-top");
+                iframe = iframePage.getiFrameByIframe(iframeTop, i.iframeName);
+            } else {
+                iframe = iframePage.getiFramebyText(i.iframeName);
             }
-            if(i.iframeText!==undefined) await expect(iframePage.getiFrameText(iframe)).toHaveText(i.iframeText);
+            if (i.iframeText !== undefined) await expect(iframePage.getiFrameText(iframe)).toHaveText(i.iframeText);
         })
     }
 
-    test("AE08-07-01: Dynamic loading", async({dynamicLoadingPage})=>{
+    test("AE08-07-01: Dynamic loading", async ({ dynamicLoadingPage }) => {
         await dynamicLoadingPage.goto("1");
         await expect(dynamicLoadingPage.heading).toBeVisible();
         await expect(dynamicLoadingPage.result).toBeAttached();
         await expect(dynamicLoadingPage.result).toBeHidden();
         await dynamicLoadingPage.clickStart();
-        await expect(dynamicLoadingPage.result).toBeVisible({timeout:10_000});
+        await expect(dynamicLoadingPage.result).toBeVisible({ timeout: 10_000 });
     })
 
-    test("AE08-07-02: Dynamic loading", async({dynamicLoadingPage})=>{
+    test("AE08-07-02: Dynamic loading", async ({ dynamicLoadingPage }) => {
         await dynamicLoadingPage.goto("2");
         await expect(dynamicLoadingPage.heading).toBeVisible();
         await expect(dynamicLoadingPage.result).not.toBeAttached();
         await dynamicLoadingPage.clickStart();
-        await expect(dynamicLoadingPage.result).toBeVisible({timeout:10_000});
+        await expect(dynamicLoadingPage.result).toBeVisible({ timeout: 10_000 });
     })
+
+
+    for (const i of hoverCases) {
+        test(`AE08-08: hover ${i.name}`, { tag: "@ui" }, async ({ hoverPage }) => {
+            await hoverPage.goto();
+            await expect(hoverPage.heading).toBeVisible();
+            await hoverPage.hoverUser(i.name);
+            await expect(hoverPage.getUserName(i.name)).toHaveText(i.name);
+            await expect(hoverPage.getProfileLink(i.name)).toHaveAttribute("href", i.profilePath);
+        })
+    }
+
+    test("AE08-09-UI: Goto with correct basic auth", { tag: "@ui" }, async ({ authPage }) => {
+        await authPage.goto();
+        await expect(authPage.successHeading).toBeVisible();
+    });
+
+    for(const c of BasicCases){
+        test(`AE08-09-API: Basic auth API ${c.name}`, {tag: "@api"}, async({playwright})=>{
+            const api=await playwright.request.newContext({
+                baseURL: INTERNET_ENV.url,
+                httpCredentials: c.credentials
+            });
+            const res=await api.get(dataTest.basicAuthUrl);
+            await expect(res.status()).toBe(c.status);
+        })
+    }
 })

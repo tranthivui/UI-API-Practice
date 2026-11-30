@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
-import { CONDUIT_ENV, ENV, INTERNET_URL } from './src/config/env';
+import { CONDUIT_ENV, ENV, INTERNET_ENV } from './src/config/env';
 
 export default defineConfig({
   testDir: './tests',
@@ -47,7 +47,7 @@ export default defineConfig({
     {
       name: 'internet',
       testMatch: /internet\/.*\.spec\.ts/,
-      use: { ...devices["Desktop Chrome"], baseURL: INTERNET_URL.url },
+      use: { ...devices["Desktop Chrome"], baseURL: INTERNET_ENV.url },
     }
   ],
 });
