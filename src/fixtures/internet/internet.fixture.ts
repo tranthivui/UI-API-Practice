@@ -5,6 +5,8 @@ import { UploadFilePage } from "../../pages/internet/UploadFilePage.page";
 import { DownloadPage } from "../../pages/internet/DownloadPage.page";
 import { AlertsPage } from "../../pages/internet/AlertsPage.page";
 import { iFramePage } from "../../pages/internet/iFramePage.page";
+import { MultiWindownPage } from "../../pages/internet/MultiWindownPage.page";
+import { DynamicLoadingPage } from "../../pages/internet/DynamicLoadingPage.page";
 
 export type TempFile={
     path: string,
@@ -18,6 +20,8 @@ type InternetFixture={
     downloadPage: DownloadPage;
     alertsPage: AlertsPage;
     iframePage: iFramePage;
+    multiWindownPage: MultiWindownPage;
+    dynamicLoadingPage: DynamicLoadingPage
 }
 
  export const test=base.extend<InternetFixture>({
@@ -48,6 +52,16 @@ type InternetFixture={
     iframePage: async({page},use)=>{
         const iframePage=new iFramePage(page);
         await use(iframePage);
+    },
+
+    multiWindownPage: async({page},use)=>{
+        const multiWindownPage=new MultiWindownPage(page);
+        await use(multiWindownPage);
+    },
+
+    dynamicLoadingPage: async({page},use)=>{
+        const dynamicLoadingPage=new DynamicLoadingPage(page);
+        await use(dynamicLoadingPage);
     }
 });
 

@@ -2,8 +2,12 @@ import { dialogCases } from "../../src/data/internetData/dialogCases";
 import { listIframeInfo } from "../../src/data/internetData/iframeCase";
 import { expect, test } from "../../src/fixtures/internet/internet.fixture";
 import fs from "fs";
+import { NewWindownPage } from "../../src/pages/internet/NewWindownPage.page";
 
 test.describe("Verify upload file", () => {
+    const dataTest={
+        newWindownHeading: "New Window"
+    }
     test("AE08-01: Verify upload file", { tag: ["@ui", "@smoke"] }, async ({ tempFile, uploadFilePage }) => {
         await uploadFilePage.goto();
         await expect(uploadFilePage.headingUpload).toBeVisible();
@@ -49,6 +53,14 @@ test.describe("Verify upload file", () => {
         await expect(alertsPage.resultText).toHaveText(result);
     })
 
+    test("AE08-05: Multi windown", async({multiWindownPage})=>{
+        await multiWindownPage.goto();
+        const popup=await multiWindownPage.openNewWindown();
+        const newWindow= new NewWindownPage(popup);
+        await expect(newWindow.page).toHaveURL(/\/windows\/new$/);
+        await expect(newWindow.heading).toBeVisible();
+        await expect(newWindow.heading).toHaveText(dataTest.newWindownHeading);
+    })
 
     for (const i of listIframeInfo) {
         test(`AE08-06: iframe ${i.iframeName}`, { tag: "@ui" }, async ({ iframePage }) => {
@@ -63,4 +75,21 @@ test.describe("Verify upload file", () => {
             if(i.iframeText!==undefined) await expect(iframePage.getiFrameText(iframe)).toHaveText(i.iframeText);
         })
     }
+
+    test("AE08-07-01: Dynamic loading", async({dynamicLoadingPage})=>{
+        await dynamicLoadingPage.goto("1");
+        await expect(dynamicLoadingPage.heading).toBeVisible();
+        await expect(dynamicLoadingPage.result).toBeAttached();
+        await expect(dynamicLoadingPage.result).toBeHidden();
+        await dynamicLoadingPage.clickStart();
+        await expect(dynamicLoadingPage.result).toBeVisible({timeout:10_000});
+    })
+
+    test("AE08-07-02: Dynamic loading", async({dynamicLoadingPage})=>{
+        await dynamicLoadingPage.goto("2");
+        await expect(dynamicLoadingPage.heading).toBeVisible();
+        await expect(dynamicLoadingPage.result).not.toBeAttached();
+        await dynamicLoadingPage.clickStart();
+        await expect(dynamicLoadingPage.result).toBeVisible({timeout:10_000});
+    })
 })
