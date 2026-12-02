@@ -48,10 +48,7 @@ test.describe("Verify upload file", () => {
 
     test("AE08-04: Dialogn not have handle", { tag: "@ui" }, async ({ alertsPage }) => {
         const buttonName = "Click for JS confirm";
-        let result = "";
-        for (const c of dialogCases) {
-            if (c.button === buttonName) result = c.result;
-        }
+        const result = "You clicked: Cancel";
         await alertsPage.goto();
         await alertsPage.clickButton(buttonName);
         await expect(alertsPage.resultText).toHaveText(result);
