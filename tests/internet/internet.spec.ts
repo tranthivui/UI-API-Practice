@@ -31,9 +31,8 @@ test.describe("Verify upload file", () => {
         expect(download.suggestedFilename()).toBe(tempFile.name);
         const downloadFilePath = testInfo.outputPath(download.suggestedFilename());
         await download.saveAs(downloadFilePath);
-        const uploadFileContent = fs.readFileSync(tempFile.path);
-        const downloadContent = fs.readFileSync(downloadFilePath);
-        expect(downloadContent.equals(uploadFileContent)).toBeTruthy();
+        const downloadContent = fs.readFileSync(downloadFilePath, "utf-8");
+        expect(downloadContent).toBe(tempFile.content);
     })
 
     for (const c of dialogCases) {
@@ -54,26 +53,27 @@ test.describe("Verify upload file", () => {
         await expect(alertsPage.resultText).toHaveText(result);
     })
 
-    test("AE08-05: Multi windown", async ({ multiWindownPage }) => {
+    test("AE08-05: Multi windown", { tag: "@ui" }, async ({ multiWindownPage }) => {
         await multiWindownPage.goto();
         const popup = await multiWindownPage.openNewWindown();
         const newWindow = new NewWindownPage(popup);
         await expect(newWindow.page).toHaveURL(/\/windows\/new$/);
         await expect(newWindow.heading).toBeVisible();
         await expect(newWindow.heading).toHaveText(dataTest.newWindownHeading);
+
+        await expect(multiWindownPage.page).toHaveURL(/\/windows$/);
+        await expect(multiWindownPage.heading).toBeVisible();
+
+        await popup.close();
+        expect(popup.isClosed()).toBe(true);
+        await expect(multiWindownPage.heading).toBeVisible();
     })
 
     for (const i of listIframeInfo) {
         test(`AE08-06: iframe ${i.iframeName}`, { tag: "@ui" }, async ({ iframePage }) => {
             await iframePage.goto();
-            let iframe;
-            if (i.iframeName !== 'frame-top' && i.iframeName !== 'frame-bottom') {
-                const iframeTop = iframePage.getiFramebyText("frame-top");
-                iframe = iframePage.getiFrameByIframe(iframeTop, i.iframeName);
-            } else {
-                iframe = iframePage.getiFramebyText(i.iframeName);
-            }
-            if (i.iframeText !== undefined) await expect(iframePage.getiFrameText(iframe)).toHaveText(i.iframeText);
+            const frame = iframePage.getFrame(i.iframeName, i.parent);
+            expect(iframePage.getiFrameText(frame)).toHaveText(i.iframeText);
         })
     }
 
@@ -99,6 +99,8 @@ test.describe("Verify upload file", () => {
         test(`AE08-08: hover ${i.name}`, { tag: "@ui" }, async ({ hoverPage }) => {
             await hoverPage.goto();
             await expect(hoverPage.heading).toBeVisible();
+            await expect(hoverPage.getUserName(i.name)).toBeHidden();
+            await expect(hoverPage.getProfileLink(i.name)).toBeHidden();
             await hoverPage.hoverUser(i.name);
             await expect(hoverPage.getUserName(i.name)).toHaveText(i.name);
             await expect(hoverPage.getProfileLink(i.name)).toHaveAttribute("href", i.profilePath);
@@ -110,14 +112,18 @@ test.describe("Verify upload file", () => {
         await expect(authPage.successHeading).toBeVisible();
     });
 
-    for(const c of BasicCases){
-        test(`AE08-09-API: Basic auth API ${c.name}`, {tag: "@api"}, async({playwright})=>{
-            const api=await playwright.request.newContext({
+    for (const c of BasicCases) {
+        test(`AE08-09-API: Basic auth API ${c.name}`, { tag: "@api" }, async ({ playwright }) => {
+            const api = await playwright.request.newContext({
                 baseURL: INTERNET_ENV.url,
                 httpCredentials: c.credentials
             });
-            const res=await api.get(dataTest.basicAuthUrl);
-            expect(res.status()).toBe(c.status);
+            try {
+                const res = await api.get(dataTest.basicAuthUrl);
+                expect(res.status()).toBe(c.status);
+            } finally {
+                await api.dispose();
+            }
         })
     }
 })

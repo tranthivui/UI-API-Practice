@@ -13,15 +13,12 @@ export class iFramePage{
         await this.page.goto(this.url);
     }
 
-    getiFramebyText(iframeName: string):FrameLocator{
-        return this.page.frameLocator(`frame[name="${iframeName}"]`);
-    };
-
-    getiFrameByIframe(iframe: FrameLocator,iframeName:string):FrameLocator{
-        return iframe.frameLocator(`frame[name="${iframeName}"]`);
-    };
-
     getiFrameText(iframe:FrameLocator):Locator{
         return iframe.locator("body");
+    }
+
+    getFrame(name:string,parent?:string):FrameLocator{
+        const root = parent? this.page.frameLocator(`frame[name="${parent}"]`) : this.page;
+        return root.frameLocator(`frame[name="${name}"]`);
     }
 }

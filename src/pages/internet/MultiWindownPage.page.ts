@@ -4,10 +4,12 @@ export class MultiWindownPage{
     private readonly url="windows";
     readonly page: Page;
     readonly clickHere: Locator;
+    readonly heading: Locator;
 
     constructor(page:Page){
         this.page=page;
         this.clickHere=this.page.getByRole("link",{name:"Click Here"});
+        this.heading=this.page.getByRole("heading",{name: "Opening a new window", level:3 })
     }
 
     async goto(){

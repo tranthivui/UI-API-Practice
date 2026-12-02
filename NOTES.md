@@ -1571,7 +1571,7 @@ Ví dụ khác: test dương (đăng ký thành công) có assertion khác hoàn
   - Locator: locator=page.getByRole("link",{name:${ten_file}}) 
   - Click vào download file và vẫn giữ nguyên url
 
-## 3. Dialog
+## 3. javascript_alerts
 - Locator: page.getByRole("link",{name:"Native Dialog"})
 - Url: https://the-internet.herokuapp.com/dialog
 - Dialog screen
