@@ -20,4 +20,8 @@ export class DownloadPage{
         const download=await downloadPromise;
         return download;
     }
+
+    getFileLink(fileName:string):Locator{
+        return this.page.getByRole("link",{name:fileName})
+    }
 }

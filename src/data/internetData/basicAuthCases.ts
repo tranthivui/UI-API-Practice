@@ -9,7 +9,7 @@ export type BaseInfo={
     status: number
 }
 
-export const BasicCases=[
+export const basicAuthCases=[
     { name: "correct credentials", credentials: { username: INTERNET_ENV.username, password: INTERNET_ENV.password }, status: 200 },
     { name: "wrong password", credentials: { username: INTERNET_ENV.username, password: "wrong-pass" }, status: 401 },
     { name: "no credentials", credentials: undefined, status: 401 },

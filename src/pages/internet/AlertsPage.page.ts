@@ -6,7 +6,7 @@ type DialogInfo = {
 };
 
 export class AlertsPage {
-    private page:Page;
+    readonly page:Page;
     private readonly url="javascript_alerts";
     readonly resultText: Locator;
 

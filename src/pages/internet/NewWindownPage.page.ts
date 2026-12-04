@@ -1,7 +1,6 @@
 import { Locator, Page } from "@playwright/test";
 
-export class NewWindownPage{
-    private readonly url="windows/new";
+export class NewWindowPage{
     readonly page: Page;
     readonly heading: Locator;
 

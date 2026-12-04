@@ -4,8 +4,8 @@ import fs from "node:fs/promises";
 import { UploadFilePage } from "../../pages/internet/UploadFilePage.page";
 import { DownloadPage } from "../../pages/internet/DownloadPage.page";
 import { AlertsPage } from "../../pages/internet/AlertsPage.page";
-import { iFramePage } from "../../pages/internet/iFramePage.page";
-import { MultiWindownPage } from "../../pages/internet/MultiWindownPage.page";
+import { NestedFramesPage } from "../../pages/internet/NestedFramesPage";
+import { MultiWindowPage } from "../../pages/internet/MultiWindownPage.page";
 import { DynamicLoadingPage } from "../../pages/internet/DynamicLoadingPage.page";
 import { HoverPage } from "../../pages/internet/HoverPage.page";
 import { AuthPage } from "../../pages/internet/AuthPage.page";
@@ -22,8 +22,8 @@ type InternetFixture={
     uploadFilePage: UploadFilePage;
     downloadPage: DownloadPage;
     alertsPage: AlertsPage;
-    iframePage: iFramePage;
-    multiWindownPage: MultiWindownPage;
+    nestedFramePage: NestedFramesPage;
+    multiWindowPage: MultiWindowPage;
     dynamicLoadingPage: DynamicLoadingPage;
     hoverPage: HoverPage;
     authPage: AuthPage
@@ -54,13 +54,13 @@ type InternetFixture={
         await use(alertsPage);
     },
 
-    iframePage: async({page},use)=>{
-        const iframePage=new iFramePage(page);
+    nestedFramePage: async({page},use)=>{
+        const iframePage=new NestedFramesPage(page);
         await use(iframePage);
     },
 
-    multiWindownPage: async({page},use)=>{
-        const multiWindownPage=new MultiWindownPage(page);
+    multiWindowPage: async({page},use)=>{
+        const multiWindownPage=new MultiWindowPage(page);
         await use(multiWindownPage);
     },
 
@@ -74,7 +74,7 @@ type InternetFixture={
         await use(hoverPage);
     },
 
-    authPage: async({browser},user)=>{
+    authPage: async({browser},use)=>{
         const context=await browser.newContext({
             baseURL: INTERNET_ENV.url,
             httpCredentials:{
@@ -84,7 +84,7 @@ type InternetFixture={
         });
         const page=await context.newPage();
         const authPage=new AuthPage(page);
-        await user(authPage);
+        await use(authPage);
         await context.close();
     }
 });

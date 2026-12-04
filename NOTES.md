@@ -1573,7 +1573,7 @@ Ví dụ khác: test dương (đăng ký thành công) có assertion khác hoàn
 
 ## 3. javascript_alerts
 - Locator: page.getByRole("link",{name:"Native Dialog"})
-- Url: https://the-internet.herokuapp.com/dialog
+- Url: https://the-internet.herokuapp.com/javascript_alerts
 - Dialog screen
   - Title: Native Dialog, locator=page.getByRole("Native Dialog",{name:"File Uploader",level:3})
   - Button
@@ -1630,13 +1630,13 @@ Ví dụ khác: test dương (đăng ký thành công) có assertion khác hoàn
     - Locator=page.getByRole("link",{name:"Example 1: Element on page that is hidden"})
     - Heading: locator=page.getByRole("heading",{name:"Dynamically Loaded Page Elements",leve:3}) -> text='Dynamically Loaded Page Elements'
     - Button start=page.getByRole("button",{name:"Start"})
-    - Click button start -> hiển thị text='Hello World!' -> locator=age.getByRole("heading",{name:"Hello World!",leve:4}) -> Mất khoảng 31s để hiển thị text
+    - Click button start -> hiển thị text='Hello World!' -> locator=age.getByRole("heading",{name:"Hello World!",leve:4}) -> Mất khoảng 7s để hiển thị text
   - Example 2:
     - Url: https://the-internet.herokuapp.com/dynamic_loading/2
     - Locator=page.getByRole("link",{name:"Example 2: Element rendered after the fact"})
     - Heading: locator=page.getByRole("heading",{name:"Dynamically Loaded Page Elements",leve:3}) -> text='Dynamically Loaded Page Elements'
     - Button start=page.getByRole("button",{name:"Start"})
-    - Click button start -> hiển thị text='Hello World!' -> locator=age.getByRole("heading",{name:"Hello World!",leve:4}) -> Mất khoảng 54s để hiển thị text
+    - Click button start -> hiển thị text='Hello World!' -> locator=age.getByRole("heading",{name:"Hello World!",leve:4}) -> Mất khoảng 7s để hiển thị text
 
 ## 7. Hover
 - Locator=page.getByRole("link",{name:"Hovers"})
@@ -1651,7 +1651,10 @@ Ví dụ khác: test dương (đăng ký thành công) có assertion khác hoàn
 
 ## 8. Basic Auth
 - Locator=page.getByRole("link",{name:"Basic Auth"})
-- User/pass: admin -> text lấy từ locator trên, Basic Auth (user and pass: admin)
+- User/pass: lấy từ locator trên
 - Sau khi click link -> Hiển thị popup nhập username, pass
   - Url: https://the-internet.herokuapp.com/basic_auth
   - Heading=Basic Auth, locator=page.getByRole("heading",{name:"name: Basic Auth",leve:3}) 
+  - Đúng tài khoản → 200, hiện "Congratulations! ..."
+  - Sai mật khẩu → 401; Cancel → 401, trang hiện "Not authorized"
+  - Không gửi credentials → 401

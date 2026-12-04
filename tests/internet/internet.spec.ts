@@ -2,9 +2,9 @@ import { dialogCases } from "../../src/data/internetData/dialogCases";
 import { listIframeInfo } from "../../src/data/internetData/iframeCase";
 import { expect, test } from "../../src/fixtures/internet/internet.fixture";
 import fs from "fs";
-import { NewWindownPage } from "../../src/pages/internet/NewWindownPage.page";
+import { NewWindowPage } from "../../src/pages/internet/NewWindownPage.page";
 import { hoverCases } from "../../src/data/internetData/hoverCases";
-import { BasicCases } from "../../src/data/internetData/basicCases";
+import { basicAuthCases } from "../../src/data/internetData/basicAuthCases";
 import { INTERNET_ENV } from "../../src/config/env";
 
 test.describe("Verify upload file", () => {
@@ -27,6 +27,7 @@ test.describe("Verify upload file", () => {
         await expect(uploadFilePage.headingUploadSuccess).toBeVisible();
         await downloadPage.goto();
         await expect(downloadPage.headingTitle).toBeVisible();
+        await expect(downloadPage.getFileLink(tempFile.name)).toBeVisible();
         const download = await downloadPage.downloadFile(tempFile.name);
         expect(download.suggestedFilename()).toBe(tempFile.name);
         const downloadFilePath = testInfo.outputPath(download.suggestedFilename());
@@ -45,7 +46,7 @@ test.describe("Verify upload file", () => {
         })
     }
 
-    test("AE08-04: Dialogn not have handle", { tag: "@ui" }, async ({ alertsPage }) => {
+    test("AE08-04: Dialog not have handle", { tag: "@ui" }, async ({ alertsPage }) => {
         const buttonName = "Click for JS confirm";
         const result = "You clicked: Cancel";
         await alertsPage.goto();
@@ -53,31 +54,31 @@ test.describe("Verify upload file", () => {
         await expect(alertsPage.resultText).toHaveText(result);
     })
 
-    test("AE08-05: Multi windown", { tag: "@ui" }, async ({ multiWindownPage }) => {
-        await multiWindownPage.goto();
-        const popup = await multiWindownPage.openNewWindown();
-        const newWindow = new NewWindownPage(popup);
+    test("AE08-05: Multi windown", { tag: "@ui" }, async ({ multiWindowPage }) => {
+        await multiWindowPage.goto();
+        const popup = await multiWindowPage.openNewWindow();
+        const newWindow = new NewWindowPage(popup);
         await expect(newWindow.page).toHaveURL(/\/windows\/new$/);
         await expect(newWindow.heading).toBeVisible();
         await expect(newWindow.heading).toHaveText(dataTest.newWindownHeading);
 
-        await expect(multiWindownPage.page).toHaveURL(/\/windows$/);
-        await expect(multiWindownPage.heading).toBeVisible();
+        await expect(multiWindowPage.page).toHaveURL(/\/windows$/);
+        await expect(multiWindowPage.heading).toBeVisible();
 
         await popup.close();
         expect(popup.isClosed()).toBe(true);
-        await expect(multiWindownPage.heading).toBeVisible();
+        await expect(multiWindowPage.heading).toBeVisible();
     })
 
     for (const i of listIframeInfo) {
-        test(`AE08-06: iframe ${i.iframeName}`, { tag: "@ui" }, async ({ iframePage }) => {
-            await iframePage.goto();
-            const frame = iframePage.getFrame(i.iframeName, i.parent);
-            expect(iframePage.getiFrameText(frame)).toHaveText(i.iframeText);
+        test(`AE08-06: iframe ${i.iframeName}`, { tag: "@ui" }, async ({ nestedFramePage }) => {
+            await nestedFramePage.goto();
+            const frame = nestedFramePage.getFrame(i.iframeName, i.parent);
+            await expect(nestedFramePage.getiFrameText(frame)).toHaveText(i.iframeText);
         })
     }
 
-    test("AE08-07-01: Dynamic loading", async ({ dynamicLoadingPage }) => {
+    test("AE08-07-01: Dynamic loading", {tag: "@ui"}, async ({ dynamicLoadingPage }) => {
         await dynamicLoadingPage.goto("1");
         await expect(dynamicLoadingPage.heading).toBeVisible();
         await expect(dynamicLoadingPage.result).toBeAttached();
@@ -112,7 +113,7 @@ test.describe("Verify upload file", () => {
         await expect(authPage.successHeading).toBeVisible();
     });
 
-    for (const c of BasicCases) {
+    for (const c of basicAuthCases ) {
         test(`AE08-09-API: Basic auth API ${c.name}`, { tag: "@api" }, async ({ playwright }) => {
             const api = await playwright.request.newContext({
                 baseURL: INTERNET_ENV.url,

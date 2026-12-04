@@ -1,6 +1,6 @@
 import { Locator, Page } from "@playwright/test";
 
-export class MultiWindownPage{
+export class MultiWindowPage{
     private readonly url="windows";
     readonly page: Page;
     readonly clickHere: Locator;
@@ -16,7 +16,7 @@ export class MultiWindownPage{
         await this.page.goto(this.url);
     }
 
-    async openNewWindown():Promise<Page>{
+    async openNewWindow():Promise<Page>{
         const popupPromise=this.page.waitForEvent("popup");
         await this.clickHere.click();
         const popup=await popupPromise;

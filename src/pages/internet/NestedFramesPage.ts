@@ -1,6 +1,6 @@
 import { FrameLocator, Locator, Page } from "@playwright/test";
 
-export class iFramePage{
+export class NestedFramesPage{
     private readonly url="nested_frames";
     readonly page: Page;
 
