@@ -1658,3 +1658,76 @@ Ví dụ khác: test dương (đăng ký thành công) có assertion khác hoàn
   - Đúng tài khoản → 200, hiện "Congratulations! ..."
   - Sai mật khẩu → 401; Cancel → 401, trang hiện "Not authorized"
   - Không gửi credentials → 401
+
+## 9. Tự kiểm
+### 9.1 Tự kiểm 1 - Lint bắt lỗi
+- Bước thực hiện
+  - Tạm xoá await trước clickStart() trong test AE08-07, xoá await trước this.page.goto trong AuthPage.goto(), thêm await page.waitForTimeout(1000) vào một test
+  - Chạy npm run lint
+- Kết quả: Lint báo lỗi ở cả 3 mục sửa
+  - Xoá await trước page.goto trong Page Object -> @typescript-eslint/no-floating-promises
+  - Xoá await trước click trong test -> @typescript-eslint/no-floating-promises
+  - Thêm waitForTimeout -> playwright/no-wait-for-timeout
+
+### 9.2 Tự kiểm 2 - Download khoong pass giả
+- Bước thực hiện
+  - Đổi toBe(tempFile.content) thành toBe(tempFile.content + "x")
+- Kết quả: Test fail -> Expected và Received khác nhau một chữ "x"
+
+### 9.3 Tự kiểm 3 - Dialog handler đặt sai
+- Bước thực hiện:
+  - Trong clickAndHandleDialog, tạm chuyển this.page.once("dialog", ...) xuống sau click()
+- Kết quả: Test faild do timeout
+- Giải thích: 
+  - click() làm mở dialog. Lúc đó chưa có handler nào, playwright tự dismiss dialog ngay. Click vẫn chạy xong bình thường
+  - Sau đó page.once("dialog") mới được đăng ký nhưng dialog đã qua rồi và không còn dialog nào nữa, nên callback không bao giờ chạy.
+  - resolve(info) nằm trong callback, nên Promise dialogInfo không bao giờ resolve. Test bị treo ở bước await Promise cho tới khi hết 30s
+
+### 9.4 Tự kiểm 4 - Popup
+- Bước thực hiện: Trong openNewWindow, tạm await this.clickHere.click() trước, rồi mới await this.page.waitForEvent("popup")
+- Kết quả: Test vẫn pass
+- Giải thích: Click trước rồi waitForEvent vẫn pass vì popup phát sự kiện trễ hơn click một chút. Thêm một await ở giữa thì fail timeout. Kết luận: vẫn phải tạo promise trước click. Nếu muốn thấy fail tận mắt, chèn await this.heading.textContent() giữa click() và waitForEvent. c
+### 9.5 Tự kiểm 5 - Dynamic loading
+- Bước thực hiện
+  - Đặt { timeout: 1_000 } tại bước chờ "Hello world" 
+- kết quả: Test fail -> Do thời gian thực tế hiển thị là 5s/6s nên để 1s thì timeout do không tìm được element
+
+### 9.6 Tự kiểm 6 - Ổn định
+- 66 passed
+
+## 10. Câu hỏi phỏng vấn
+### 10.1 Test upload và download file thế nào? Vì sao phải tạo promise waitForEvent trước click? Lưu file tải về ở đâu, vì sao?
+- Tạo fixture để tạo file
+- Upload file: Tạo file -> Sử dụng hàm selectInputFiles(filePath) -> filePath lấy từ fixture
+- Download file: Tìm tên file -> Click để download
+		- Dùng hàm suggestedFilename để lấy tên file so sánh với tên file đã upload
+		- lấy dowloadFilePath=testInfo.outputPath(download.suggestedFilename)
+		- Lưu file down được vào downloadFilePath -> Vì 
+			- Mỗi test có thư mục output riêng
+			- Tránh ghi đè file khi chạy nhiều test.
+			- Dễ quản lý file sinh ra trong quá trình test.
+		- Dùng hàm readFileSync(downloadFilePath,”utf-8”) để đọc content và so sánh với content của file đã upload
+- Phải tạo promise waitForEvent trước click để sau khi click vì khi click sẽ phát sinh sự kiện download ngay nên cần waitForEvent trước để bắt được sự kiện
+### 10.2 Playwright xử lý alert/confirm/prompt thế nào khi có và không có handler? page.on khác page.once ra sao?
+- Khi không có handler playwright mặc định dismiss alert/confirm/prompt
+- Khi có handle có thể accept/dismiss hoặc có thể input text vào prompt
+-  Page.on sẽ xử lý tất cả các dialog của page mỗi lần xuất hiện
+- Page.once chỉ xử lý alert 1 lần
+### 10.3 Làm việc với tab mới và iframe khác nhau thế nào (Page vs FrameLocator)? Vì sao không dùng index (frames()[1], pages()[1])?
+- Tab mới là một trang trình duyệt độc lập, được quản lý bằng đối tượng page, nằm trong cùng browserContext
+- Trước khi click mở tab thì bắt sự kiện waitForEvent(“page”) để bắt được page mới
+- Iframe là một trang web được nhúng bên trong trang hiện tại, có DOM riêng nhưng vẫn thuộc quản lý của page
+- Dùng FrameLocator để tìm element
+- Không dùng index vì khi có thèm tab/iframe mới thì thú tự thay đổi -> không còn lấy được đúng tab/element mong muốn. Ưu tiên tìm theo tên
+### 10.4 Phần tử xuất hiện muộn: toBeVisible vs toBeAttached vs waitFor. Khi nào tăng timeout cho một bước thay vì cả config?
+- toBeVisible: Phần tử có trong DOM, đã hiển thị và có thể thấy trên giao diện
+- toBeAttached: Phần tử có trong DOM nhưng ở trạng thái ẩn, không nhìn thấy trên giao diện. Xuất hiện khi có 1 hành động nào đó ví dụ khi hover vào phần tử sẽ hiển thị thông tin user
+- waitFor: Khi muốn chủ đông chờ element đạt một trạng thái nào đó. Ví dụ dynamic chờ Hello World hiển thị với timeout 10s
+- Tăng timeout cho bước cụ thể khi xác định bước đó cần nhiều thời gian hơn bình thường
+- Config timeout khi xác định các bước đều cần thời gian timeout gần giống nhau
+### 10.5 Linter giúp gì cho test automation? Kể 3 lỗi bạn từng mắc trong AE01–AE08 mà rule nào sẽ bắt được. Gợi ý: có ví dụ thật ngay trong bài này, là run #90 và loggedInPage.
+- Linter giúp kiểm soát chất lượng code automation ngay trong quá trình phát triển, phát hiện những lỗi về cú pháp, quy tắc TypeScript, cách sử dụng Promise và coding convention trước khi chạy test hoặc đưa code lên CI/CD.
+- Ví dụ
+	- Xoá await trước page.goto trong Page Object -> @typescript-eslint/no-floating-promises
+	- Xoá await trước click trong test -> @typescript-eslint/no-floating-promises
+	- Thêm waitForTimeout -> playwright/no-wait-for-timeout
