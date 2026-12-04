@@ -158,8 +158,8 @@ export const test = base.extend<TestFixture, WorkerFixtures>({
         await use(profilePage);
     },
 
-    editorPage: async ({ page }, use) => {
-        const editorPage = new EditorPage(page);
+    editorPage: async ({ loggedInPage }, use) => {
+        const editorPage = new EditorPage(loggedInPage);
         await use(editorPage);
     },
 
