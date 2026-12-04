@@ -4,6 +4,7 @@ import { buildArticle } from "../../../src/data/conduitData/articleFactory";
 import { TOKEN_KEY } from "../../../src/data/conduitData/data";
 import { test, expect } from "../../../src/fixtures/conduitFixture/conduit.fixture"
 import { ArticleDetailPage } from "../../../src/pages/conduit/ArticleDetailPage.page";
+import { EditorPage } from "../../../src/pages/conduit/EditorPage.page";
 import { HomePage } from "../../../src/pages/conduit/HomePage.page";
 import { ArticleDataRes, ArticlesListRes, UserResponse } from "../../../src/types/conduiTypes/responseApi";
 import { getToken } from "../../helpers/getToken.helper";
@@ -53,7 +54,7 @@ test.describe("Verify UI", () => {
         expect(getUserResData.user.username).toBe(workerUser.username);
     })
 
-    test("AE06-UI-04: Verify logout delete token", { tag: ["@ui"] }, async ({ workerUser, loginPage, navBar, settingPage, page, editorPage }) => {
+    test("AE06-UI-04: Verify logout delete token", { tag: ["@ui"] }, async ({ workerUser, loginPage, navBar, settingPage, page }) => {
         await loginPage.goto();
         await loginPage.logIn(workerUser.email, workerUser.password);
         await expect(navBar.settingLink).toBeVisible();
@@ -61,6 +62,7 @@ test.describe("Verify UI", () => {
         await settingPage.clickLogout();
         const token = await getToken(settingPage.page, TOKEN_KEY);
         expect(token).toBeNull();
+        const editorPage=new EditorPage(page);
         await editorPage.goto();
         await expect(page).not.toHaveURL(/\/editor/);
         await expect(navBar.signInLink).toBeVisible();
