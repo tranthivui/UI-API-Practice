@@ -1731,3 +1731,81 @@ Ví dụ khác: test dương (đăng ký thành công) có assertion khác hoàn
 	- Xoá await trước page.goto trong Page Object -> @typescript-eslint/no-floating-promises
 	- Xoá await trước click trong test -> @typescript-eslint/no-floating-promises
 	- Thêm waitForTimeout -> playwright/no-wait-for-timeout
+
+# 9. AE09
+## Tu kiem 1
+- Push thang tu mai len bi loi: 
+! [remote rejected] main -> main (push declined due to repository rule violations)
+error: failed to push some refs to 'github.com:tranthivui/UI-API-Practice.git'
+
+## 9.1 API https://conduit-api.bondaracademy.com/api/articles?limit=3&offset=0
+```json
+{
+            slug: string,
+            title: string,
+            description: string,
+            body: string,
+            tagList: string[],
+            createdAt: string,
+            updatedAt: string,
+            favorited: boolean,
+            favoritesCount: number,
+            author: {
+                username: string,
+                bio: string?null,
+                image: string,
+                following: boolean
+            }
+        }
+```
+## 9.2 API https://conduit-api.bondaracademy.com/api/user
+```json
+{
+    "user": {
+        "id": 92187,
+        "email": `your-email`,
+        "username": "AutoPlaywright",
+        "bio": null,
+        "image": "https://conduit-api.bondaracademy.com/images/smiley-cyrus.jpeg",
+        "token": `token`
+    }
+}
+```
+
+## 9.3 APi https://conduit-api.bondaracademy.com/api/tags
+```json
+{
+    "tags": [
+        "Test",
+        "Git",
+        "Blog",
+        "YouTube",
+        "new",
+        "Coding",
+        "Value-Focused",
+        "Bondar Academy",
+        "GitHub",
+        "Slack"
+    ]
+}
+```
+
+## 9.4 APi https://conduit-api.bondaracademy.com/api/profiles/auto-one
+```json
+{
+    "profile": {
+        "username": "auto-one",
+        "bio": null,
+        "image": "https://conduit-api.bondaracademy.com/images/smiley-cyrus.jpeg",
+        "following": false
+    }
+}
+```
+- Goi co token hay khong co token truong following deu tra ve false
+
+## 9.5 Trang Global Feed goi cac API
+- https://conduit-api.bondaracademy.com/api/articles?limit=10&offset=0
+- https://conduit-api.bondaracademy.com/api/tags
+
+## 9.6 createAt
+- createAt:  "2024-01-27T21:48:36.340Z"
