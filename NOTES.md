@@ -1752,7 +1752,7 @@ error: failed to push some refs to 'github.com:tranthivui/UI-API-Practice.git'
             favoritesCount: number,
             author: {
                 username: string,
-                bio: string?null,
+                bio: string | null,
                 image: string,
                 following: boolean
             }
@@ -1801,7 +1801,9 @@ error: failed to push some refs to 'github.com:tranthivui/UI-API-Practice.git'
     }
 }
 ```
-- Goi co token hay khong co token truong following deu tra ve false
+- A following B -> Goi API https://conduit-api.bondaracademy.com/api/profiles/<B>   
+  - token cua A: tra ve true
+  - ko token cua A: tra ve false
 
 ## 9.5 Trang Global Feed goi cac API
 - https://conduit-api.bondaracademy.com/api/articles?limit=10&offset=0
