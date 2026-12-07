@@ -1732,13 +1732,97 @@ Ví dụ khác: test dương (đăng ký thành công) có assertion khác hoàn
 	- Xoá await trước click trong test -> @typescript-eslint/no-floating-promises
 	- Thêm waitForTimeout -> playwright/no-wait-for-timeout
 
-# 9. AE09
+# 9. Toolshop
+## 9.1 Chuan bi
+### 9.1.1 POST /users/register
+- Truong bat buoc
+  - first_name
+  - last_name
+  - dob
+  - phone
+  - email
+  - password
+    - address: {
+        - street
+        - city
+        - state
+        - country
+        - postal_code
+    }
+
+- Yeu cau mat khau
+  - Be at least 8 characters long
+  - Contain both uppercase and lowercase letters
+  - Include at least one number
+  - Have at least one special symbol (e.g., @, #, $, etc.)
+
+- Register success
+  - Status code: 201 - Created
+  - Response:
+    ```json
+    {
+    "first_name": 'your-first-name',
+    "last_name": 'your-last-name',
+    "dob": 'your-DOB',
+    "phone": 'your-phone',
+    "email": 'your-email',
+    "id": 'id-auto-creataed',
+    "created_at": "2026-12-07 08:34:23",
+    "address": {
+        "street": 'your-street',
+        "house_number": null,
+        "city": 'your-city',
+        "state": 'your-state',
+        "country": 'your-country',
+        "postal_code": 'your-postal-code'
+    }
+}
+    ```
+- Register with duplicate email
+  - Error code: 409 - conflig
+  - Response: 
+    ```json
+    {
+    "email": [
+        "A customer with this email address already exists."
+    ]
+}
+    ```
+
+## 9.2 API POST /users/login
+- Cac truogn gui len
+  ```json
+  {
+    "email": 'your-email,
+    "password": 'your-password'
+}
+  ```
+
+- Login success
+  - status: 200
+  - response:
+  ```json
+{
+    "access_token": 'your-token',
+    "token_type": "bearer",
+    "expires_in": 300
+}
+  ```
+- Login fail
+  - status code: 401 - Unauthorized
+  - response:
+    ```json
+    {
+    "error": "Unauthorized"
+}
+    ```
+# 10. AE10
 ## Tu kiem 1
 - Push thang tu mai len bi loi: 
 ! [remote rejected] main -> main (push declined due to repository rule violations)
 error: failed to push some refs to 'github.com:tranthivui/UI-API-Practice.git'
 
-## 9.1 API https://conduit-api.bondaracademy.com/api/articles?limit=3&offset=0
+## 10.1 API https://conduit-api.bondaracademy.com/api/articles?limit=3&offset=0
 ```json
 {
             slug: string,
@@ -1758,7 +1842,7 @@ error: failed to push some refs to 'github.com:tranthivui/UI-API-Practice.git'
             }
         }
 ```
-## 9.2 API https://conduit-api.bondaracademy.com/api/user
+## 10.2 API https://conduit-api.bondaracademy.com/api/user
 ```json
 {
     "user": {
@@ -1772,7 +1856,7 @@ error: failed to push some refs to 'github.com:tranthivui/UI-API-Practice.git'
 }
 ```
 
-## 9.3 APi https://conduit-api.bondaracademy.com/api/tags
+## 10.3 APi https://conduit-api.bondaracademy.com/api/tags
 ```json
 {
     "tags": [
@@ -1790,7 +1874,7 @@ error: failed to push some refs to 'github.com:tranthivui/UI-API-Practice.git'
 }
 ```
 
-## 9.4 APi https://conduit-api.bondaracademy.com/api/profiles/auto-one
+## 10.4 APi https://conduit-api.bondaracademy.com/api/profiles/auto-one
 ```json
 {
     "profile": {
@@ -1805,9 +1889,9 @@ error: failed to push some refs to 'github.com:tranthivui/UI-API-Practice.git'
   - token cua A: tra ve true
   - ko token cua A: tra ve false
 
-## 9.5 Trang Global Feed goi cac API
+## 10.5 Trang Global Feed goi cac API
 - https://conduit-api.bondaracademy.com/api/articles?limit=10&offset=0
 - https://conduit-api.bondaracademy.com/api/tags
 
-## 9.6 createAt
+## 10.6 createAt
 - createAt:  "2024-01-27T21:48:36.340Z"
