@@ -48,6 +48,12 @@ export default defineConfig({
       name: 'internet',
       testMatch: /internet\/.*\.spec\.ts/,
       use: { ...devices["Desktop Chrome"], baseURL: INTERNET_ENV.url },
+    },
+
+    {
+      name: 'internet',
+      testMatch: /toolshop\/.*\.spec\.ts/,
+      use: { ...devices["Desktop Chrome"], baseURL: INTERNET_ENV.url },
     }
   ],
 });

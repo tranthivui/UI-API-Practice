@@ -30,3 +30,10 @@ export const INTERNET_ENV={
     username: requireEnv("INTERNET_USERNAME"),
     password: requireEnv("INTERNET_PASSWORD")
 }
+
+export const TOOLSHOP_ENV={
+    url: requireEnv("TOOLSHOP_URL"),
+    apiUrl: `${requireEnv("TOOLSHOP_URL_API_URL").replace(/\/$/, "")}/`,
+    emailPrefix: requireEnv("TOOLSHOP_URL_EMAIL_PREFIX"),
+    password: requireEnv("TOOLSHOP_URL_PASSWORD"),
+}
