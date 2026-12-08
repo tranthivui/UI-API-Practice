@@ -33,7 +33,7 @@ export const INTERNET_ENV={
 
 export const TOOLSHOP_ENV={
     url: requireEnv("TOOLSHOP_URL"),
-    apiUrl: `${requireEnv("TOOLSHOP_URL_API_URL").replace(/\/$/, "")}/`,
-    emailPrefix: requireEnv("TOOLSHOP_URL_EMAIL_PREFIX"),
-    password: requireEnv("TOOLSHOP_URL_PASSWORD"),
+    apiUrl: `${requireEnv("TOOLSHOP_API_URL").replace(/\/$/, "")}/`,
+    emailPrefix: requireEnv("TOOLSHOP_EMAIL_PREFIX"),
+    password: requireEnv("TOOLSHOP_PASSWORD"),
 }

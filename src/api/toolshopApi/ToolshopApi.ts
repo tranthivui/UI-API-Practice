@@ -7,7 +7,7 @@ export class ToolShopApi{
         this.request=request;
     }
 
-    async registerUser{
+    async registerUser(){
         
     }
 }
