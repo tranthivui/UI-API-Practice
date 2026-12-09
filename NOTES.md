@@ -1731,3 +1731,340 @@ Ví dụ khác: test dương (đăng ký thành công) có assertion khác hoàn
 	- Xoá await trước page.goto trong Page Object -> @typescript-eslint/no-floating-promises
 	- Xoá await trước click trong test -> @typescript-eslint/no-floating-promises
 	- Thêm waitForTimeout -> playwright/no-wait-for-timeout
+
+# 9. Toolshop
+## 9.1 Chuan bi
+### 9.1.1 POST /users/register
+- Truong bat buoc
+  - first_name
+  - last_name
+  - dob
+  - phone
+  - email
+  - password
+    - address: {
+        - street
+        - city
+        - state
+        - country
+        - postal_code
+    }
+
+- Yeu cau mat khau
+  - Be at least 8 characters long
+  - Contain both uppercase and lowercase letters
+  - Include at least one number
+  - Have at least one special symbol (e.g., @, #, $, etc.)
+
+- Register success
+  - Status code: 201 - Created
+  - Response:
+    ```json
+    {
+    "first_name": 'your-first-name',
+    "last_name": 'your-last-name',
+    "dob": 'your-DOB',
+    "phone": 'your-phone',
+    "email": 'your-email',
+    "id": 'id-auto-creataed',
+    "created_at": "2026-12-07 08:34:23",
+    "address": {
+        "street": 'your-street',
+        "house_number": null,
+        "city": 'your-city',
+        "state": 'your-state',
+        "country": 'your-country',
+        "postal_code": 'your-postal-code'
+    }
+}
+    ```
+- Register with duplicate email
+  - Error code: 409 - conflig
+  - Response: 
+    ```json
+    {
+    "email": [
+        "A customer with this email address already exists."
+    ]
+}
+    ```
+
+## 9.2 API POST /users/login
+- Cac truogn gui len
+  ```json
+  {
+    "email": 'your-email,
+    "password": 'your-password'
+}
+  ```
+
+- Login success
+  - status: 200
+  - response:
+    ```json
+  {
+      "access_token": 'your-token',
+      "token_type": "bearer",
+      "expires_in": 300
+  }
+  ```
+- Login fail
+  - status code: 401 - Unauthorized
+  - response:
+    ```json
+    {
+    "error": "Unauthorized"
+}
+    ```
+
+## 9.3 API GET /users/me
+- Goi API với header là `Bearer`
+- Response:
+  ```json
+    {
+    "id": string,
+    "provider": null,
+    "first_name": string,
+    "last_name": string,
+    "phone": string,
+    "dob": string,
+    "email": string,
+    "totp_enabled": boolean,
+    "created_at": string,
+    "address": {
+        "street": string,
+        "house_number": string,
+        "city": string,
+        "state": string,
+        "country": string,
+        "postal_code": string
+    }
+}
+  ```
+- Gọi không token: status=401 
+  ```json
+    {
+        "message": "Unauthorized"
+    }
+  ```
+
+## 9.4 Product
+### 9.4.1 API GET /products
+- status: 200
+- Cấu trúc response
+    ```json
+      {
+    "current_page": 1,
+    "data": [
+        {
+            "id": "01M98KR1V5SCW34G83CKT5P78K",
+            "name": "Combination Pliers",
+            "description": "Versatile combination pliers designed for gripping, bending, and cutting wire with ease. Featuring chrome vanadium steel construction with induction-hardened cutting edges, these pliers deliver excellent grip and leverage for a wide range of tasks. The precision-machined jaws combine flat gripping surfaces with a pipe-grip section and integrated wire cutter for true multi-purpose functionality. Ergonomic bi-component handles reduce hand fatigue during extended use and provide a secure hold even with oily or gloved hands. The joint is precisely fitted to eliminate play and ensure smooth operation over thousands of cycles. Ideal for electricians, mechanics, and DIY enthusiasts tackling everyday projects around the workshop or job site.",
+            "price": 14.15,
+            "is_location_offer": false,
+            "is_rental": false,
+            "co2_rating": "D",
+            "in_stock": true,
+            "is_eco_friendly": false,
+            "product_image": {
+                "id": "01M98KR1TKWVHAAV61R74YPETW",
+                "by_name": "Helinton Fantin",
+                "by_url": "https://unsplash.com/@fantin",
+                "source_name": "Unsplash",
+                "source_url": "https://unsplash.com/photos/W8BNwvOvW4M",
+                "file_name": "pliers01.avif",
+                "title": "Combination pliers"
+            },
+            "category": {
+                "id": "01M98KR1T9X1Q9ACA58KJGVGVJ",
+                "name": "Pliers",
+                "slug": "pliers"
+            },
+            "brand": {
+                "id": "01M98KR1EKRYNJJH80XN4FF8ZX",
+                "name": "ForgeFlex Tools"
+            }
+        }
+    ],
+    "from": 1,
+    "last_page": 5,
+    "per_page": 9,
+    "to": 9,
+    "total": 45
+}
+    ```
+
+### 9.4.2 API GET /products/{id}
+- status: 200
+- response
+    ```json
+      {
+    "id": "01M98KR1V5SCW34G83CKT5P78K",
+    "name": "Combination Pliers",
+    "description": "Versatile combination pliers designed for gripping, bending, and cutting wire with ease. Featuring chrome vanadium steel construction with induction-hardened cutting edges, these pliers deliver excellent grip and leverage for a wide range of tasks. The precision-machined jaws combine flat gripping surfaces with a pipe-grip section and integrated wire cutter for true multi-purpose functionality. Ergonomic bi-component handles reduce hand fatigue during extended use and provide a secure hold even with oily or gloved hands. The joint is precisely fitted to eliminate play and ensure smooth operation over thousands of cycles. Ideal for electricians, mechanics, and DIY enthusiasts tackling everyday projects around the workshop or job site.",
+    "price": 14.15,
+    "is_location_offer": false,
+    "is_rental": false,
+    "co2_rating": "D",
+    "in_stock": true,
+    "is_eco_friendly": false,
+    "product_image": {
+        "id": "01M98KR1TKWVHAAV61R74YPETW",
+        "by_name": "Helinton Fantin",
+        "by_url": "https://unsplash.com/@fantin",
+        "source_name": "Unsplash",
+        "source_url": "https://unsplash.com/photos/W8BNwvOvW4M",
+        "file_name": "pliers01.avif",
+        "title": "Combination pliers"
+    },
+    "category": {
+        "id": "01M98KR1T9X1Q9ACA58KJGVGVJ",
+        "name": "Pliers",
+        "slug": "pliers",
+        "parent_id": "01M98KR1T2270PRZYPAPK2RXNK"
+    },
+    "brand": {
+        "id": "01M98KR1EKRYNJJH80XN4FF8ZX",
+        "name": "ForgeFlex Tools"
+    },
+    "specs": [
+        {
+            "id": "01M98KR23GVF56N1QN0TM0THB4",
+            "product_id": "01M98KR1V5SCW34G83CKT5P78K",
+            "spec_name": "Handle Material",
+            "spec_value": "Bi-component",
+            "spec_unit": null
+        },
+        {
+            "id": "01M98KR23GVF56N1QN0TM0THB2",
+            "product_id": "01M98KR1V5SCW34G83CKT5P78K",
+            "spec_name": "Length",
+            "spec_value": "200",
+            "spec_unit": "mm"
+        },
+        {
+            "id": "01M98KR23GVF56N1QN0TM0THB3",
+            "product_id": "01M98KR1V5SCW34G83CKT5P78K",
+            "spec_name": "Material",
+            "spec_value": "Chrome Vanadium Steel",
+            "spec_unit": null
+        },
+        {
+            "id": "01M98KR23GVF56N1QN0TM0THB5",
+            "product_id": "01M98KR1V5SCW34G83CKT5P78K",
+            "spec_name": "Warranty",
+            "spec_value": "2",
+            "spec_unit": "years"
+        },
+        {
+            "id": "01M98KR23GVF56N1QN0TM0THB1",
+            "product_id": "01M98KR1V5SCW34G83CKT5P78K",
+            "spec_name": "Weight",
+            "spec_value": "340",
+            "spec_unit": "g"
+        }
+    ]
+}
+``
+
+### 9.4.3 API GET /products/search?q=
+- status: 200
+- response: Cấu trúc giống API GET /products
+- Gía là số
+
+## 9.5 UI đăng nhập (/auth/login)
+- Sau khi login thì direct đến trang https://practicesoftwaretesting.com/account
+- Token lưu tại local storage name=auth-token
+- Tên hiển thị tại button có id=menu
+
+## 9.6 Giỏ hàng/checkout trên UI
+- Click giỏ hàng vào trang /checkout -> Click Proceed to checkout - Sang bước SIGN IN -> Click Proceed to checkout - Sang bước BILLING ADDRESS -> Click Proceed to checkout - Sang bước PAYMENT -> Chọn payment và click PAYMENT -> Hiển thị payment successfull -> Click confirm: Vẫn ở trang checkout, hiển thị invoice number và không có bước tải PDF
+
+## 9.7 Contact(/contact)
+- Có ô đính kèm file
+- Chỉ nhận loại file txt
+- Kích thước 0kb
+- Sau khi upload xong hiển thị thông báo "Thanks for your message! We will contact you shortly."
+
+## 9.8 Dialog
+- Không có trang nào có confirm/alert của trình duyệt
+
+# 10. AE10
+## Tu kiem 1
+- Push thang tu mai len bi loi: 
+! [remote rejected] main -> main (push declined due to repository rule violations)
+error: failed to push some refs to 'github.com:tranthivui/UI-API-Practice.git'
+
+## 10.1 API https://conduit-api.bondaracademy.com/api/articles?limit=3&offset=0
+```json
+{
+            slug: string,
+            title: string,
+            description: string,
+            body: string,
+            tagList: string[],
+            createdAt: string,
+            updatedAt: string,
+            favorited: boolean,
+            favoritesCount: number,
+            author: {
+                username: string,
+                bio: string | null,
+                image: string,
+                following: boolean
+            }
+        }
+```
+## 10.2 API https://conduit-api.bondaracademy.com/api/user
+```json
+{
+    "user": {
+        "id": 92187,
+        "email": `your-email`,
+        "username": "AutoPlaywright",
+        "bio": null,
+        "image": "https://conduit-api.bondaracademy.com/images/smiley-cyrus.jpeg",
+        "token": `token`
+    }
+}
+```
+
+## 10.3 APi https://conduit-api.bondaracademy.com/api/tags
+```json
+{
+    "tags": [
+        "Test",
+        "Git",
+        "Blog",
+        "YouTube",
+        "new",
+        "Coding",
+        "Value-Focused",
+        "Bondar Academy",
+        "GitHub",
+        "Slack"
+    ]
+}
+```
+
+## 10.4 APi https://conduit-api.bondaracademy.com/api/profiles/auto-one
+```json
+{
+    "profile": {
+        "username": "auto-one",
+        "bio": null,
+        "image": "https://conduit-api.bondaracademy.com/images/smiley-cyrus.jpeg",
+        "following": false
+    }
+}
+```
+- A following B -> Goi API https://conduit-api.bondaracademy.com/api/profiles/<B>   
+  - token cua A: tra ve true
+  - ko token cua A: tra ve false
+
+## 10.5 Trang Global Feed goi cac API
+- https://conduit-api.bondaracademy.com/api/articles?limit=10&offset=0
+- https://conduit-api.bondaracademy.com/api/tags
+
+## 10.6 createAt
+- createAt:  "2024-01-27T21:48:36.340Z"
