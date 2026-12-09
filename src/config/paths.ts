@@ -6,3 +6,5 @@ export const DELETE_USER_API="/api/deleteAccount"
 export const AUTH_FILE=(index:number) => `playwright/.auth/worker-${index}.json`
 export const GET_ALL_PRODUCT_API="api/productsList"
 export const API_SEARCH_PRODUCT="/api/searchProduct"
+export const TOOLSHOP_REGISTER_API="users/register"
+export const TOOLSHOP_GET_USER_API="users/me"
