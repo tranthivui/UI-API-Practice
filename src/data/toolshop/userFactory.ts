@@ -1,3 +1,4 @@
+import { TOOLSHOP_ENV } from "../../config/env";
 import { NewUser } from "../../types/toolshop/NewUser";
 
 export function buildUser(overrides: Partial<NewUser>={}):NewUser {
@@ -5,10 +6,10 @@ export function buildUser(overrides: Partial<NewUser>={}):NewUser {
     return {
         first_name: "Auto",
         last_name: "User",
-        dob: "200-12-10",
+        dob: "2000-12-10",
         phone: "0325986256",
         email: `auto${unique}@example.com`,
-        password: "mk135790@",
+        password: `${TOOLSHOP_ENV.password}`,
         address: {
             street: "Street_T",
             city: "City_C",
