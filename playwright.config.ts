@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
-import { CONDUIT_ENV, ENV, INTERNET_ENV } from './src/config/env';
+import { CONDUIT_ENV, ENV, INTERNET_ENV, TOOLSHOP_ENV } from './src/config/env';
 
 export default defineConfig({
   testDir: './tests',
@@ -35,7 +35,7 @@ export default defineConfig({
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
-      testIgnore: [/conduit\//, /internet\//]
+      testIgnore: [/conduit\//, /internet\//, /toolshop\//]
     },
 
     {
@@ -51,9 +51,9 @@ export default defineConfig({
     },
 
     {
-      name: 'internet',
+      name: 'toolshop',
       testMatch: /toolshop\/.*\.spec\.ts/,
-      use: { ...devices["Desktop Chrome"], baseURL: INTERNET_ENV.url },
+      use: { ...devices["Desktop Chrome"], baseURL: TOOLSHOP_ENV.url },
     }
   ],
 });
