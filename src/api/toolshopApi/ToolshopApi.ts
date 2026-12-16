@@ -2,7 +2,7 @@ import { APIRequestContext, APIResponse } from "@playwright/test";
 import { NewUser } from "../../types/toolshop/NewUser";
 import { TOOLSHOP_GET_PRODUCT_API, TOOLSHOP_GET_USER_API, TOOLSHOP_LOGIN_API, TOOLSHOP_REGISTER_API, TOOLSHOP_SEARCH_PRODUCT_API } from "../../config/paths";
 
-export class ToolShopApi {
+export class ToolshopApi {
     private readonly request: APIRequestContext;
 
     constructor(request: APIRequestContext) {
