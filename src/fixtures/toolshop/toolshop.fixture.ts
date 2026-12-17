@@ -17,7 +17,8 @@ type WorkerFixtures = {
 type TestFixtures = {
     guestApi: ToolshopApi,
     loggedInPage: Page;
-    templateFile: TempFile
+    templateFile: TempFile;
+    badTokenApi: ToolshopApi
 };
 
 async function ensureUser(request: APIRequest, user: NewUser) {
@@ -86,5 +87,16 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
         const path=testInfo.outputPath(name);
         await fs.writeFile(path,"");
         await use({ path, name});
+    },
+
+    badTokenApi: async({playwright}, use)=>{
+        const ctx=await playwright.request.newContext({
+            baseURL: TOOLSHOP_ENV.apiUrl,
+            extraHTTPHeaders:{
+                Authorization: `Bearer abc`
+            }
+        });
+        await use(new ToolshopApi(ctx));
+        ctx.dispose();
     }
 })
